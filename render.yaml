@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: slack-ai-agent
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node src/index.js
+    envVars:
+      - key: SLACK_BOT_TOKEN
+        sync: false
+      - key: SLACK_SIGNING_SECRET
+        sync: false
+      - key: SLACK_APP_TOKEN
+        sync: false
+      - key: SLACK_ANALYSIS_CHANNEL_ID
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: slack-ai-agent-db
+          property: connectionString
+      - key: NODE_ENV
+        value: production
+      - key: BUSINESS_DESCRIPTION
+        value: We provide SaaS and developer tools.
+
+databases:
+  - name: slack-ai-agent-db
+    plan: free
+    databaseName: slack_ai_agent
+    user: slack_ai_agent_user
